@@ -1,9 +1,10 @@
-import React from 'react';
+import CreateProductForm from "@/components/modules/products/CreateProductForm";
+
 
 const CreateProductPage = () => {
     return (
         <div>
-            this is create product page
+            <CreateProductForm />
         </div>
     );
 };

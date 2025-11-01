@@ -1,4 +1,3 @@
-'use client';
 import * as React from "react"
 import { ChevronRight } from "lucide-react"
 import {
@@ -10,27 +9,22 @@ import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
-  SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { navInfo } from "@/app/static";
+import NavMenu from "./nav-menu";
 
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const pathname = usePathname();
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
       </SidebarHeader>
       <SidebarContent className="gap-0">
-        {navInfo.navMain.map((item) => (
+        {navInfo.map((item) => (
           <Collapsible
             key={item.title}
             title={item.title}
@@ -48,24 +42,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 </CollapsibleTrigger>
               </SidebarGroupLabel>
               <CollapsibleContent>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-
-                    {(item.items ?? []).map((item) => {
-                      const isActive = pathname === item.url;
-                      return (
-                        <Link href={item.url} key={item.url}>
-                          <SidebarMenuItem key={item.title}>
-                            <SidebarMenuButton isActive={isActive}>
-                              {item.title}
-                            </SidebarMenuButton>
-                          </SidebarMenuItem>
-                        </Link>
-                      )
-                    })}
-
-                  </SidebarMenu>
-                </SidebarGroupContent>
+                <NavMenu item={item} />
               </CollapsibleContent>
             </SidebarGroup>
           </Collapsible>
