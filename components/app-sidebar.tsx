@@ -52,15 +52,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <SidebarMenu>
 
                     {(item.items ?? []).map((item) => {
-                      const isActive = item.url === "/"
-                        ? pathname === "/"
-                        : pathname.startsWith(item.url);
+                      const isActive = pathname === item.url;
                       return (
-                        <SidebarMenuItem key={item.title}>
-                          <SidebarMenuButton isActive={isActive}>
-                            <Link href={item.url}>{item.title}</Link>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
+                        <Link href={item.url} key={item.url}>
+                          <SidebarMenuItem key={item.title}>
+                            <SidebarMenuButton isActive={isActive}>
+                              {item.title}
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        </Link>
                       )
                     })}
 

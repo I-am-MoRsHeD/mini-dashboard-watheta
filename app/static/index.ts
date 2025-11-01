@@ -16,11 +16,11 @@ export const navInfo = {
             items: [
                 {
                     title: "Create Product",
-                    url: "/products/create",
+                    url: "/dashboard/products/create",
                 },
                 {
                     title: "Product List",
-                    url: "/products",
+                    url: "/dashboard/products",
                 },
             ],
         },
@@ -30,11 +30,11 @@ export const navInfo = {
             items: [
                 {
                     title: "Create Order",
-                    url: "/orders/create",
+                    url: "/dashboard/orders/create",
                 },
                 {
                     title: "Order List",
-                    url: "/orders",
+                    url: "/dashboard/orders",
                     isActive: true,
                 },
             ],
