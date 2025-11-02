@@ -1,9 +1,10 @@
-import React from 'react';
+import ProductTable from "@/components/modules/products/ProductTable";
+
 
 const ProductListPage = () => {
     return (
         <div>
-product list here
+            <ProductTable />
         </div>
     );
 };

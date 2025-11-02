@@ -22,6 +22,7 @@ import { useState } from "react"
 import { FileMetadata } from "@/hooks/use-file-upload"
 import SingleFileUpload from "@/components/SingleFileUpload"
 import { toast } from "sonner"
+import { categories } from "@/app/static"
 
 const CreateProductForm = () => {
     const router = useRouter();
@@ -108,9 +109,11 @@ const CreateProductForm = () => {
                                                     </SelectTrigger>
                                                 </FormControl>
                                                 <SelectContent>
-                                                    <SelectItem value="Electronics">Electronics</SelectItem>
-                                                    <SelectItem value="Furniture">Furniture</SelectItem>
-                                                    <SelectItem value="Clothing">Clothing</SelectItem>
+                                                    {
+                                                        categories?.map((category) => (
+                                                            <SelectItem key={category.title} value={category.title} >{category.title} </SelectItem>
+                                                        ))
+                                                    }
                                                 </SelectContent>
                                             </Select>
                                             <FormMessage />

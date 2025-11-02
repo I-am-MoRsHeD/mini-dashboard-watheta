@@ -47,4 +47,25 @@ export const navInfo: INavInfo[] = [
             },
         ],
     },
-]
+];
+
+export const categories = [
+    {
+        title: "Electronics",
+    },
+    {
+        title: "Furniture",
+    },
+    {
+        title: "Clothing",
+    },
+];
+
+export const status = [
+    {
+        title: "Active",
+    },
+    {
+        title: "Inactive",
+    },
+];
