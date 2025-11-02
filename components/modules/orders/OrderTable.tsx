@@ -32,6 +32,7 @@ import {
 import { usePagination } from "@/hooks/use-pagination"
 import useOrders from "@/hooks/useOrders"
 import { IOrder } from "@/types"
+import { SpinnerCustom } from "@/components/ui/spinner"
 
 const columns: ColumnDef<IOrder>[] = [
     {
@@ -124,7 +125,7 @@ const columns: ColumnDef<IOrder>[] = [
 ]
 
 export default function OrderTable() {
-    const { orders } = useOrders();
+    const { orders, isLoading } = useOrders();
     const pageSize = 5
 
     const [pagination, setPagination] = useState<PaginationState>({
@@ -150,45 +151,51 @@ export default function OrderTable() {
     return (
         <div className="space-y-4">
             <div className="overflow-hidden rounded-md border bg-background">
-                <Table className="table-fixed">
-                    <TableHeader>
-                        {table.getHeaderGroups().map((headerGroup) => (
-                            <TableRow key={headerGroup.id}>
-                                {headerGroup.headers.map((header) => (
-                                    <TableHead
-                                        key={header.id}
-                                        style={{ width: `${header.getSize()}px` }}
-                                        className="h-11"
-                                    >
-                                        {flexRender(
-                                            header.column.columnDef.header,
-                                            header.getContext()
-                                        )}
-                                    </TableHead>
+                {
+                    isLoading ? <div className="flex flex-col justify-center items-center w-full">
+                        <SpinnerCustom />
+                    </div> : (
+                        <Table className="table-fixed">
+                            <TableHeader>
+                                {table.getHeaderGroups().map((headerGroup) => (
+                                    <TableRow key={headerGroup.id}>
+                                        {headerGroup.headers.map((header) => (
+                                            <TableHead
+                                                key={header.id}
+                                                style={{ width: `${header.getSize()}px` }}
+                                                className="h-11"
+                                            >
+                                                {flexRender(
+                                                    header.column.columnDef.header,
+                                                    header.getContext()
+                                                )}
+                                            </TableHead>
+                                        ))}
+                                    </TableRow>
                                 ))}
-                            </TableRow>
-                        ))}
-                    </TableHeader>
-                    <TableBody>
-                        {table.getRowModel().rows?.length ? (
-                            table.getRowModel().rows.map((row) => (
-                                <TableRow key={row.id}>
-                                    {row.getVisibleCells().map((cell) => (
-                                        <TableCell key={cell.id}>
-                                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                            </TableHeader>
+                            <TableBody>
+                                {table.getRowModel().rows?.length ? (
+                                    table.getRowModel().rows.map((row) => (
+                                        <TableRow key={row.id}>
+                                            {row.getVisibleCells().map((cell) => (
+                                                <TableCell key={cell.id}>
+                                                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                                </TableCell>
+                                            ))}
+                                        </TableRow>
+                                    ))
+                                ) : (
+                                    <TableRow>
+                                        <TableCell colSpan={columns.length} className="h-24 text-center">
+                                            No orders found.
                                         </TableCell>
-                                    ))}
-                                </TableRow>
-                            ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={columns.length} className="h-24 text-center">
-                                    No orders found.
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
+                                    </TableRow>
+                                )}
+                            </TableBody>
+                        </Table>
+                    )
+                }
             </div>
 
             {/* Pagination */}

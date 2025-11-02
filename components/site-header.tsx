@@ -1,3 +1,5 @@
+import Image from "next/image"
+import { ModeToggle } from "./ui/darkMode"
 import { Separator } from "./ui/separator"
 import { SidebarTrigger } from "./ui/sidebar"
 
@@ -11,7 +13,16 @@ export function SiteHeader() {
           className="mx-2 data-[orientation=vertical]:h-4"
         />
         <div className="grow place-items-end">
-          <h1>User</h1>
+          <div className="flex flex-row gap-5">
+            <ModeToggle />
+            <Image
+              src='/blank-profile-picture.png'
+              className="rounded-full"
+              width={40}
+              height={20}
+              alt="avater"
+            />
+          </div>
         </div>
       </div>
     </header>
