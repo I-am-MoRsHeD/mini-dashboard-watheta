@@ -1,9 +1,10 @@
+import OrderTable from '@/components/modules/orders/OrderTable';
 import React from 'react';
 
 const OrderListPage = () => {
     return (
         <div>
-            This is order list page
+            <OrderTable />
         </div>
     );
 };

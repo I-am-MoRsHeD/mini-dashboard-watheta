@@ -12,3 +12,14 @@ export interface IProduct {
     image: string | null,
     active: boolean,
 };
+
+
+export interface IOrder {
+    id: string
+    orderId: string
+    clientName: string
+    paymentStatus: "Paid" | "Pending" | "Refunded"
+    deliveryStatus: "Pending" | "Shipped" | "Delivered" | "Canceled"
+    totalAmount: number
+    createdAt: string
+}
