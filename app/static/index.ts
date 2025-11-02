@@ -69,3 +69,31 @@ export const status = [
         title: "Inactive",
     },
 ];
+
+export const paymentStatus = [
+    {
+        title: 'Penidng'
+    },
+    {
+        title: "Paid"
+    },
+    {
+        title: "Refunded"
+    }
+];
+
+
+export const deliveryStatus = [
+    {
+        title: "Pending"
+    },
+    {
+        title: "Shipped"
+    },
+    {
+        title: "Delivered"
+    },
+    {
+        title: "Cancelled"
+    }
+]

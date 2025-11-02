@@ -153,7 +153,7 @@ export default function ProductTable() {
 
 
   const table = useReactTable({
-    data: data,
+    data: products,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
